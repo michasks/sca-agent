@@ -61,10 +61,10 @@ sca-agent/
 │   ├── test_parser.py           # JSON parsing & deduplication
 │   └── test_orchestrator.py     # Full pipeline integration (mocked)
 ├── openspec/                    # OpenSpec change management
-│   ├── changes/fetch-scan-javarepos/
+│   ├── changes/fetch/
 │   │   ├── proposal.md
 │   │   ├── design.md
-│   │   ├── specs/repo-scan/spec.md
+│   │   ├── specs/fetch/spec.md
 │   │   └── tasks.md
 │   └── ...
 ├── scanner_config.yaml          # Sample repos configuration

@@ -1,13 +1,19 @@
 services:
   postgres:
-    image: postgres:16-alpine
-    restart: unless-stopped
+    image: postgres:18-alpine
     environment:
-      POSTGRES_USER: dockhand
-      POSTGRES_PASSWORD: changeme
-      POSTGRES_DB: dockhand
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "A3s%>9DpR+h9OA2XJYV)M#n7DZ9H"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    ports:
+    - "4901:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+    - "postgres-data:/var/lib/postgresql"
+    - ./init-db:/docker-entrypoint-initdb.d
 
   dockhand:
     image: fnsys/dockhand:latest

@@ -16,3 +16,4 @@ class AiModelConfig(BaseSettings):
     model_credentials: str = Field(..., description = 'Ключ для доступа к ИИ модели', )
     model_scope: str = Field('GIGACHAT_API_PERS', description = 'Скоуп для работы с моделью')
     verify_ssl_certs: bool = False
+    

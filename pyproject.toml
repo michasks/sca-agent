@@ -16,7 +16,13 @@ dependencies = [
     "pyyaml>=6.0",
     "gitpython>=3.1.40",
     "dulwich>=0.24.10",
-    "fastapi[standart]>=0.128.8",
+    "SQLAlchemy>=2.0",
+    "psycopg2-binary>=2.9",
+    "alembic>=1.13",
+    "fastapi[standard,standart]>=0.128.8",
+    "apscheduler>=3.11.3",
+    "structlog>=25.5.0",
+    "uvicorn>=0.39.0",
 ]
 
 [dependency-groups]
@@ -26,10 +32,8 @@ dev = [
 ]
 
 [project.scripts]
-sca-agent = "main:main"
+sca-agent = "main:app"
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]
 build-backend = "uv_build"
-
-[tool.uv.scripts]

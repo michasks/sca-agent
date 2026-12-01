@@ -5,7 +5,7 @@ from unittest import mock
 
 import pytest
 
-from sca_agent.fetcher.repo_fetcher import GitFetchError, fetch_repo
+from sca_agent.fetcher.repo_fetcher import GitFetchError, fetch_branch
 
 
 def _mock_porcelain():
@@ -47,7 +47,7 @@ class TestFetchRepo:
         """Task 2.1: clone path — .git does not exist."""
         local = tmp_path / "repo"
         with _mock_porcelain() as mock_porcelain:
-            fetch_repo(name="test-repo", url="https://github.com/x/y.git", local_path=local, branch="main")
+            fetch_branch(name="test-repo", url="https://github.com/x/y.git", branch="main")
 
         mock_porcelain.clone.assert_called_once_with(
             "https://github.com/x/y.git", str(local), checkout=True, depth=1, ref="main"
@@ -62,7 +62,7 @@ class TestFetchRepo:
 
         with _mock_porcelain() as mock_porcelain:
             mock_porcelain.open_repository.return_value.__enter__ = lambda s: mock_repo_inst  # type: ignore[assignment]
-            fetch_repo(name="test-repo", url="https://github.com/x/y.git", local_path=local, branch="feature")
+            fetch_branch(name="test-repo", url="https://github.com/x/y.git", branch="feature")
 
         mock_porcelain.fetch.assert_any_call(str(local), ["origin"])
         mock_porcelain.checkout.assert_called()
@@ -73,7 +73,7 @@ class TestFetchRepo:
         with _mock_porcelain() as mock_porcelain:
             mock_porcelain.clone.side_effect = Exception("auth failed")
             with pytest.raises(GitFetchError) as exc_info:
-                fetch_repo(name="bad", url="https://github.com/x/secret.git", local_path=local, branch="main")
+                fetch_branch(name="bad", url="https://github.com/x/secret.git", branch="main")
 
             err = exc_info.value
             assert err.details == "auth failed"
@@ -88,5 +88,5 @@ class TestFetchRepo:
             mock_porcelain.open_repository.return_value.__exit__ = lambda *a: None
             mock_porcelain.clone.return_value = None
 
-            fetched = fetch_repo(name="hash-test", url="https://github.com/x/y.git", local_path=local, branch="main")
+            fetched = fetch_branch(name="hash-test", url="https://github.com/x/y.git", branch="main")
             assert fetched.commit_hash == "abc123def456"
